@@ -122,7 +122,3 @@ github: "#"
   </tbody>
 </table>
 </div>
-
-## What I Learned and Next Steps
-
-<!-- TODO: 2-4 sentences. -->
