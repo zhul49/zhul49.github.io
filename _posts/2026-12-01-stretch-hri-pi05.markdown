@@ -33,6 +33,22 @@ github: "#"
   <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
+## Cup Stacking
+
+<div style="text-align: center; margin: 20px 0;">
+  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack1_sbs.mp4" type="video/mp4">
+  </video>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the orange cup into the blue cup. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+</div>
+
+<div style="text-align: center; margin: 20px 0;">
+  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack2_sbs.mp4" type="video/mp4">
+  </video>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the green cup onto the stack. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+</div>
+
 ## Real-Robot Data
 
 <!-- TODO: text. Draft: Meta Quest (WebXR) teleop + recorder for the Stretch, about 560 real demonstrations across the three tasks, part of them with a person interfering. Final count TBD. -->
