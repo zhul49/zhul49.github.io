@@ -3,8 +3,7 @@ layout: post
 modal-id: 9
 date: 2026-12-01
 featured: true
-# TODO: final title (working title)
-title: Teaching a Mobile Robot to Work Around People
+title: Human-Aware Mobile Manipulation
 subtitle: A pi0.5 vision-language-action policy on a Hello Robot Stretch
 img: stretch_hri_thumbnail.gif
 hero: stretch_hri_safety_me_sbs.mp4
