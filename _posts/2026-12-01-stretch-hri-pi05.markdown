@@ -7,7 +7,7 @@ featured: true
 title: Teaching a Mobile Robot to Work Around People
 subtitle: A pi0.5 vision-language-action policy on a Hello Robot Stretch
 img: stretch_hri_thumbnail.gif
-hero: stretch_hri_safety_clutter_sbs.mp4
+hero: stretch_hri_safety_me_sbs.mp4
 alt: Stretch robot working while a person reaches into the workspace
 project-date: Dec 2026
 description: "Vision-language-action policy (pi0.5) on a Hello Robot Stretch, trained on real teleop plus a digital twin of the lab, for tasks with a person reaching into the workspace."
@@ -29,9 +29,9 @@ github: "#"
 
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_me_sbs.mp4" type="video/mp4">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_sbs.mp4" type="video/mp4">
   </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box while I move things around the table. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
 ## Real-Robot Data
