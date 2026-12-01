@@ -25,9 +25,7 @@ github: "#"
 ---
 ## Overview
 
-I trained a Hello Robot Stretch to do three tabletop tasks: pick up an object and hold it; put the cube, apple, or can into a box; and put one coloured cup into another. The catch is that a person may be standing at the table and reaching into the workspace while the robot works. The robot keeps going, and only draws its arm back when the person's hand gets close to the gripper.
-
-<!-- TODO: expand the overview (2-4 sentences): why this matters, what makes it hard. -->
+<!-- TODO: overview text. Draft: three tasks on a Stretch (pick up an object and hold it; put the cube / apple / can into a box; put one coloured cup into another). A person may stand at the table and reach in; the robot draws its arm back only when the hand is near the gripper. -->
 
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
@@ -38,9 +36,7 @@ I trained a Hello Robot Stretch to do three tabletop tasks: pick up an object an
 
 ## Real-Robot Data
 
-I built a Meta Quest (WebXR) teleoperation interface and recorder for the Stretch, and used it to collect about 560 real demonstrations across the three tasks. Some of these were recorded with a person interfering, reaching in or moving objects around, so the policy sees what that looks like during training.
-
-<!-- TODO: final demonstration count. -->
+<!-- TODO: text. Draft: Meta Quest (WebXR) teleop + recorder for the Stretch, about 560 real demonstrations across the three tasks, part of them with a person interfering. Final count TBD. -->
 
 <!-- TODO: teleop clip. Save as img/portfolio/stretch_hri_teleop.mp4, then replace the placeholder div below with:
 <div style="text-align: center; margin: 20px 0;">
@@ -56,13 +52,11 @@ I built a Meta Quest (WebXR) teleoperation interface and recorder for the Stretc
 
 ## Policy
 
-The policy is pi0.5, fine-tuned with LoRA on the head and wrist camera images plus the robot state. It outputs an 8-D action (base, lift, extension, wrist, head, gripper) as action chunks at 10 Hz. Training ran on H100s.
-
-<!-- TODO: training details to make public (steps, batch size, LoRA rank, data mix, etc.). -->
+<!-- TODO: text. Draft: pi0.5 fine-tuned with LoRA on head + wrist cameras and robot state, 8-D action (base, lift, extension, wrist, head, gripper), action chunks at 10 Hz, trained on H100s. Add the training details you want public. -->
 
 ## Digital Twin
 
-To get more data, and more people reaching in, than I could record by hand, I rebuilt the lab in Isaac Sim to look like the real one: the table, the objects, the clutter near them, and the lighting. Scripted demonstrations copy how I teleoperate (steering arcs, a slow arm, head tracking), and simulated people move around and reach toward the objects.
+<!-- TODO: text. Draft: the lab rebuilt in Isaac Sim to look like the real one (table, objects, clutter near the objects, lighting), scripted demonstrations that copy how I teleoperate (steering arcs, slow arm, head tracking), and simulated people who move and reach toward the objects. -->
 
 <div style="text-align: center; margin: 20px 0;">
   <img src="{{ site.url }}/img/portfolio/stretch_hri_sim_env1.jpg" class="img-responsive img-centered" alt="Digital twin of the lab in Isaac Sim" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
@@ -132,4 +126,3 @@ To get more data, and more people reaching in, than I could record by hand, I re
 ## What I Learned and Next Steps
 
 <!-- TODO: 2-4 sentences. -->
-TODO
