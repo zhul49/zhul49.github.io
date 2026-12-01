@@ -49,20 +49,31 @@ github: "#"
   <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the green cup onto the stack. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
+<div style="text-align: center; margin: 20px 0;">
+  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_sbs.mp4" type="video/mp4">
+  </video>
+  <!-- TODO: caption detail (which cup goes where) -->
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+</div>
+
+<div style="text-align: center; margin: 20px 0;">
+  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_lucky_sbs.mp4" type="video/mp4">
+  </video>
+  <!-- TODO: caption detail (which cup goes where) -->
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another cup-stacking run with me reaching into the workspace. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+</div>
+
 ## Real-Robot Data
 
 <!-- TODO: text. Draft: Meta Quest (WebXR) teleop + recorder for the Stretch, about 560 real demonstrations across the three tasks, part of them with a person interfering. Final count TBD. -->
 
-<!-- TODO: teleop clip. Save as img/portfolio/stretch_hri_teleop.mp4, then replace the placeholder div below with:
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop.mp4" type="video/mp4">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop_sbs.mp4" type="video/mp4">
   </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">TODO caption</p>
-</div>
--->
-<div style="text-align: center; margin: 20px 0; padding: 60px 20px; border: 2px dashed #ccc; border-radius: 8px; color: #999;">
-  TODO: teleop clip (stretch_hri_teleop.mp4)
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Collecting a demonstration by teleoperating the Stretch. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
 ## Policy
