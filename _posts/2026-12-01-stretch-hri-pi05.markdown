@@ -6,7 +6,7 @@ featured: true
 title: Human-Aware Mobile Manipulation
 subtitle: A pi0.5 vision-language-action policy on a Hello Robot Stretch
 img: stretch_hri_thumbnail.gif
-hero: stretch_hri_safety_me_sbs.mp4
+hero: stretch_hri_safety_me_stacked.mp4
 alt: Stretch robot working while a person reaches into the workspace
 project-date: Dec 2026
 description: "Vision-language-action policy (pi0.5) on a Hello Robot Stretch, trained on real teleop plus a digital twin of the lab, for tasks with a person reaching into the workspace."
@@ -40,9 +40,9 @@ Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium dolor
 
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop_sbs.mp4" type="video/mp4">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop_pip.mp4" type="video/mp4">
   </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Collecting a demonstration by teleoperating the Stretch. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Collecting a demonstration by teleoperating the Stretch. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
 Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
@@ -101,9 +101,9 @@ Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo
 
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_sbs.mp4" type="video/mp4">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_pip.mp4" type="video/mp4">
   </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
 ### Cup Stacking
@@ -112,36 +112,37 @@ Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saep
 
 <div style="text-align: center; margin: 20px 0;">
   <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_sbs.mp4" type="video/mp4">
+    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_pip.mp4" type="video/mp4">
   </video>
   <!-- TODO: caption detail (which cup goes where) -->
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
 </div>
 
 <details style="margin: 10px 0 20px;">
 <summary style="cursor: pointer; color: #555; font-size: 0.92em;">Show more cup-stacking runs (3)</summary>
 
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack1_sbs.mp4" type="video/mp4">
-  </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the orange cup into the blue cup. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
+<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack1_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Orange cup into the blue cup.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack2_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Green cup onto the stack.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_lucky_pip.mp4" type="video/mp4">
+    </video>
+    <!-- TODO: caption detail (which cup goes where) -->
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another run with me reaching in.</p>
+  </div>
 </div>
-
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack2_sbs.mp4" type="video/mp4">
-  </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the green cup onto the stack. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
-</div>
-
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_lucky_sbs.mp4" type="video/mp4">
-  </video>
-  <!-- TODO: caption detail (which cup goes where) -->
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another cup-stacking run with me reaching into the workspace. Left: third-person view. Right: the robot's head and wrist cameras, synced to the same moment.</p>
-</div>
+<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Inset in each: the robot's head and wrist cameras, synced to the same moment.</p>
 </details>
 
 ### Sim vs. Real
