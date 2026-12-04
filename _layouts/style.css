@@ -189,6 +189,36 @@ header .intro-text .skills {
   box-shadow: 0 4px 14px rgba(0,0,0,0.10);
 }
 
+/* Floated video/figure with a caption (used in post bodies) */
+.float-right.float-figure {
+  width: 50% !important;
+  max-width: 50% !important;
+  margin: 6px 0 12px 32px !important;
+  box-shadow: none;
+  border-radius: 0;
+}
+.float-figure video,
+.float-figure img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+}
+.float-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: #777;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .float-right.float-figure {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 8px 0 20px !important;
+  }
+}
+
 /* Clear floats after a section */
 .clearfix::after {
   content: "";

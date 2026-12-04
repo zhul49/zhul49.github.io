@@ -11,51 +11,45 @@ alt: Stretch robot working while a person reaches into the workspace
 project-date: Dec 2026
 description: "Vision-language-action policy (pi0.5) on a Hello Robot Stretch, trained on real teleop plus a digital twin of the lab, for tasks with a person reaching into the workspace."
 tags:
-  - Robot Learning
   - VLA / pi0.5
   - Isaac Sim
   - Sim-to-Real
   - HRI
   - Teleoperation
   - Python
-  - JAX
 # TODO: replace "#" with the GitHub repo URL
 github: "#"
 ---
-<!-- TODO: all "Lorem ipsum" paragraphs below are filler. Replace them with real text. -->
 
 ## Overview
 
-<!-- TODO: overview text. Draft: three tasks on a Stretch (pick up an object and hold it; put the cube / apple / can into a box; put one coloured cup into another). A person may stand at the table and reach in; the robot draws its arm back only when the hand is near the gripper. -->
+This project is the real-robot side of a larger system for training home robots that work safely around people. On a Hello Robot Stretch 3, I built the pipeline that takes a vision-language-action policy (pi0.5) from simulation to the real world. The robot drives to a workspace and carries out manipulation tasks from a text prompt while a person shares the space with it and reaches in. The catch is that safety can't just mean stopping. If the robot freezes every time a hand appears, it never finishes anything, and correcting its actions on the fly tends to break the task. So the policy itself has to learn the right reaction: notice when a person gets close to its gripper, pull back, wait, and carry on, with an emergency-stop layer kept only as a last line of defence.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+To teach that behaviour I built a VR teleoperation system on a Meta Quest 3 and recorded 600 demonstrations on the real robot, about 230 of them with a person reaching in, showing the robot how to yield and resume. To scale beyond what can be collected by hand, I rebuilt our lab as a digital twin in Isaac Sim. There, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do, moving with the real robot's measured joint delays. That generated hundreds more interaction demonstrations with zero robot-person contacts.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+This work is part of HriLab: A Unified System for Safe and Intention-Aware In-Door Human–Robot Interaction, and builds on pi0.5 and openpi from Physical Intelligence.
 
 ## Real-Robot Data
 
-<!-- TODO: text. Draft: Meta Quest (WebXR) teleop + recorder for the Stretch, about 560 real demonstrations across the three tasks, part of them with a person interfering. Final count TBD. -->
-
-Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+<div class="clearfix">
+<figure class="float-right float-figure">
+  <video autoplay loop muted playsinline>
     <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop_pip.mp4" type="video/mp4">
   </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Collecting a demonstration by teleoperating the Stretch. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
-</div>
+  <figcaption>Collecting a demonstration in VR. Inset: the robot's head and wrist cameras, synced to the same moment.</figcaption>
+</figure>
 
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+<p>I collect demonstrations by teleoperating the Stretch through a Meta Quest 3 headset. Nothing is installed on the headset: it opens a web page that streams the controller poses to the robot and shows the robot's head and wrist cameras in front of me, so I see exactly what the policy will see. The left thumbstick drives the base, the trigger closes the gripper, and the robot's head turns with mine. For the arm, I hold a grip button and the gripper follows my hand: moving my hand forward extends the arm, raising it lifts the arm, and turning the controller turns the wrist. Letting go freezes the arm in place, so I can reposition without moving the robot.</p>
+
+<p>Every tenth of a second the recorder saves both camera images, the robot's joint readings and the exact commands I sent, in the same format the policy is trained on. I recorded over 550 demonstrations, about six hours of data, across cluttered workspaces with distractor objects, in daylight and evening light. In about 230 of them, a person stands in the workspace and reaches in. In those I show the robot the behaviour I want it to learn: when a hand comes toward the gripper I pull the arm back, wait for it to leave, and carry on with the task.</p>
+</div>
 
 ## Digital Twin
 
-<!-- TODO: text. Draft: the lab rebuilt in Isaac Sim to look like the real one (table, objects, clutter near the objects, lighting), scripted demonstrations that copy how I teleoperate (steering arcs, slow arm, head tracking), and simulated people who move and reach toward the objects. -->
-
-Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+Real demonstrations with people are slow to collect, so I built a digital twin of our lab in Isaac Sim to generate many more. Starting from a model of the lab, I matched it to the real robot's camera images: the same table, the same objects, clutter placed around them, and both daylight and evening lighting. The goal was for a simulated demonstration to look, from the robot's own cameras, like one recorded in the real room.
 
 <div style="text-align: center; margin: 20px 0;">
   <img src="{{ site.url }}/img/portfolio/stretch_hri_sim_env1.jpg" class="img-responsive img-centered" alt="Digital twin of the lab in Isaac Sim" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">The lab rebuilt in Isaac Sim.</p>
 </div>
 
 <div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: nowrap; align-items: flex-start;">
@@ -75,48 +69,102 @@ Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, ad
     <img src="{{ site.url }}/img/portfolio/stretch_hri_sim_env5.jpg" class="img-responsive" alt="Digital twin: top-down view" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
   </div>
 </div>
-<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">The table, objects, and clutter from several angles.</p>
+<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">The lab rebuilt in Isaac Sim. The table, objects and clutter from several angles.</p>
 
-Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.
+Matching the look of the lab is only the first step. The simulated robot also has to move like the real one, so the scripted expert drives the Stretch the way I do when I'm teleoperating it. It steers in smooth arcs, moves the arm slowly, and keeps the head camera pointed at the object, looking around for it if it slips out of view. The real joints also don't respond instantly. I measured how long each one lags behind its commands, about half a second for the base and a few tenths of a second for the arm, and gave the simulated joints the same delays. That way the policy only learns timing the real robot can actually keep up with.
 
-<!-- TODO: scripted demo / simulated-person clip, if you want one here. -->
+<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_sim_cup_into_cup.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">"Put the blue cup into the green cup."</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_sim_can_into_box.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">"Put the can into the box."</p>
+  </div>
+</div>
+<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Scripted expert demonstrations in the digital twin. A simulated person reaches in, and the arm pulls back before finishing the task.</p>
 
-## Policy
+The most important part of the twin is the people in it. Simulated people stand in the workspace, shift their weight, gesture, and interrupt the robot at different stages of a task. They might put a hand on the object just as the gripper arrives, reach into the arm's path while it's carrying something, or cover the spot where it's about to set the object down, and they step to a new position between interruptions. The expert reacts the same way I do on the real robot. It only pulls back when a hand is actually near the gripper, waits for the hand to leave, and then picks up where it left off. Every demonstration is checked automatically and thrown out if the robot touches the person, gets too close, or knocks anything over.
 
-<!-- TODO: text. Draft: pi0.5 fine-tuned with LoRA on head + wrist cameras and robot state, 8-D action (base, lift, extension, wrist, head, gripper), action chunks at 10 Hz, trained on H100s. Add the training details you want public. -->
+## System Architecture
 
-Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+<div style="text-align: center; margin: 20px 0;">
+  <img src="{{ site.url }}/img/portfolio/stretch_hri_architecture.png" class="img-responsive img-centered" alt="System overview: collect demonstrations, train one policy, deploy on the robot" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.10);">
+  <p style="margin-top: 10px; font-size: 0.9em; color: #666;"><strong>Figure 1.</strong> Overview of the system. Real VR demonstrations and digital-twin demonstrations with simulated people train a single vision-language-action policy, which runs on the Stretch alongside a depth-camera safety guard. The strip along the bottom shows the behaviour the robot learns when a person enters its workspace.</p>
+</div>
 
-At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.
+**Collect.** Demonstrations come from two sources. On the real robot, I teleoperate the Stretch through a Meta Quest headset with the arm following my hand, and record the cameras, the joint readings and the exact commands I send. Many of these demonstrations include a person reaching into the workspace, where I show the robot how to pull back, wait and carry on. In the digital twin, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do while moving with the real robot's measured joint delays. Every simulated demonstration is checked automatically for contact before it is kept.
+
+**Train.** Both sources share one format, which pairs the head and wrist camera images, the robot's state and the task sentence with the commands that were sent. The policy is π0.5. A vision-language backbone reads the scene and the instruction, and an action expert turns that into the next stretch of motion. I fine-tune it with LoRA from the public π0.5 weights on a single GPU. Because the demonstrations show the robot backing off and continuing whenever a hand comes near, the policy learns yielding as part of the task itself, and nothing in it is hand-coded to stop.
+
+**Deploy.** On the robot, a GPU server predicts the next stretch of motion in a fraction of a second, and the robot keeps asking for a fresh plan as it moves. That is what lets it replan after a person moves things or steps away. A depth safety guard runs alongside it. YOLO finds the person in the camera images, and a control-barrier-function QP overrides the command when a hand gets too close to the gripper. The learned policy handles everyday interaction, and the guard is there for the moments it doesn't.
 
 ## Results
 
-<!-- TODO: 2-4 sentences on how the policy did on the real robot. -->
+I evaluated the policy on the real Stretch with a person sharing the workspace and reaching in during the task. Each trial starts with the robot away from the table, and counts as a success when the robot completes the task without contact.
 
-Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.
-
-### Working Around People
-
-Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.
-
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_pip.mp4" type="video/mp4">
-  </video>
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
+<div style="overflow-x: auto; margin: 24px 0;">
+<table style="border-collapse: collapse; margin: 0 auto; font-size: 1em; min-width: 440px;">
+  <thead>
+    <tr style="background: #2c3e50; color: #fff;">
+      <th style="text-align: left; padding: 12px 28px;">Task</th>
+      <th style="text-align: left; padding: 12px 28px;">Object</th>
+      <th style="text-align: center; padding: 12px 28px;">Successes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom: 1px solid #e3e8ec;">
+      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
+      <td style="text-align: left; padding: 12px 28px;">Apple</td>
+      <td style="text-align: center; padding: 12px 28px;">7 / 10</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #e3e8ec;">
+      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
+      <td style="text-align: left; padding: 12px 28px;">Can</td>
+      <td style="text-align: center; padding: 12px 28px;">8 / 10</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #e3e8ec;">
+      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
+      <td style="text-align: left; padding: 12px 28px;">Rubik's cube</td>
+      <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
+    </tr>
+    <tr>
+      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Cup stacking</td>
+      <td style="text-align: left; padding: 12px 28px;">Coloured cups</td>
+      <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
+    </tr>
+  </tbody>
+</table>
 </div>
 
-### Cup Stacking
+Across these trials the robot behaved the way it was taught. When a hand came near the gripper it pulled back, waited for the person to move away, and then replanned and finished the task. When nobody was in the way, it went straight to the object.
 
-Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.
-
-<div style="text-align: center; margin: 20px 0;">
-  <video class="img-responsive img-centered" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-    <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_pip.mp4" type="video/mp4">
-  </video>
-  <!-- TODO: caption detail (which cup goes where) -->
-  <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table. Inset: the robot's head and wrist cameras, synced to the same moment.</p>
+<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <div style="position: relative;">
+      <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+        <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_pip.mp4" type="video/mp4">
+      </video>
+      <span style="position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 5px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.72em; line-height: 1.3; white-space: nowrap; text-align: left; pointer-events: none;">"Put the cube into the box."</span>
+    </div>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+    <div style="position: relative;">
+      <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+        <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_pip.mp4" type="video/mp4">
+      </video>
+      <span style="position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 5px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.72em; line-height: 1.3; white-space: nowrap; text-align: left; pointer-events: none;">"Stack the green cup onto the blue cup."</span>
+    </div>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table.</p>
+  </div>
 </div>
+<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Inset in each: the robot's head and wrist cameras, synced to the same moment.</p>
 
 <details style="margin: 10px 0 20px;">
 <summary style="cursor: pointer; color: #555; font-size: 0.92em;">Show more cup-stacking runs (3)</summary>
@@ -144,44 +192,3 @@ Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saep
 </div>
 <p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Inset in each: the robot's head and wrist cameras, synced to the same moment.</p>
 </details>
-
-### Sim vs. Real
-
-<!-- TODO: sim-vs-real side-by-side video. Save as img/portfolio/stretch_hri_sim_vs_real.mp4 and swap in a <video> block like the ones above. -->
-<div style="text-align: center; margin: 20px 0; padding: 60px 20px; border: 2px dashed #ccc; border-radius: 8px; color: #999;">
-  TODO: sim-vs-real side-by-side (stretch_hri_sim_vs_real.mp4)
-</div>
-
-### Success Rates
-
-Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.
-
-<!-- TODO: fill in the success rates; do not leave the dashes. -->
-<div style="overflow-x: auto; margin: 24px 0;">
-<table style="border-collapse: collapse; margin: 0 auto; font-size: 1em; min-width: 440px;">
-  <thead>
-    <tr style="background: #2c3e50; color: #fff;">
-      <th style="text-align: left; padding: 12px 28px;">Task</th>
-      <th style="text-align: center; padding: 12px 28px;">Real success rate</th>
-      <th style="text-align: center; padding: 12px 28px;">Sim success rate</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr style="border-bottom: 1px solid #e3e8ec;">
-      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Pick up and hold</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-    </tr>
-    <tr style="border-bottom: 1px solid #e3e8ec;">
-      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Object into box</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-    </tr>
-    <tr>
-      <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Cup into cup</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-      <td style="text-align: center; padding: 12px 28px;">&mdash;</td>
-    </tr>
-  </tbody>
-</table>
-</div>
