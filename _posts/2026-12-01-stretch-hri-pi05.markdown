@@ -4,35 +4,37 @@ modal-id: 9
 date: 2026-12-01
 featured: true
 title: Human-Aware Mobile Manipulation
-subtitle: A pi0.5 vision-language-action policy on a Hello Robot Stretch
-img: stretch_hri_thumbnail.gif
-hero: stretch_hri_safety_me_stacked.mp4
+subtitle: A π0.5 vision-language-action policy on a Hello Robot Stretch
+img: stretch_hri_thumbnail_v11.gif
+hero: stretch_main_video.mp4
 alt: Stretch robot working while a person reaches into the workspace
 project-date: Dec 2026
-description: "Vision-language-action policy (pi0.5) on a Hello Robot Stretch, trained on real teleop plus a digital twin of the lab, for tasks with a person reaching into the workspace."
+description: "Vision-language-action policy (π0.5) on a Hello Robot Stretch, trained on real teleop plus a digital twin of the lab, for tasks with a person reaching into the workspace."
 tags:
-  - VLA / pi0.5
+  - VLA / π0.5
   - Isaac Sim
   - Sim-to-Real
   - HRI
   - Teleoperation
   - Python
-# TODO: replace "#" with the GitHub repo URL
-github: "#"
+github: https://github.com/zhul49/HRI-Safety
+github_extra:
+  - label: "VR Teleoperation Code on GitHub"
+    url: https://github.com/zhul49/Stretch-Teleop
 ---
 
 ## Overview
 
-This project is the real-robot side of a larger system for training home robots that work safely around people. On a Hello Robot Stretch 3, I built the pipeline that takes a vision-language-action policy (pi0.5) from simulation to the real world. The robot drives to a workspace and carries out manipulation tasks from a text prompt while a person shares the space with it and reaches in. The catch is that safety can't just mean stopping. If the robot freezes every time a hand appears, it never finishes anything, and correcting its actions on the fly tends to break the task. So the policy itself has to learn the right reaction: notice when a person gets close to its gripper, pull back, wait, and carry on, with an emergency-stop layer kept only as a last line of defence.
+This project is the real-robot side of a larger system for training home robots that work safely around people. On a Hello Robot Stretch 3, I built the pipeline that takes a vision-language-action policy (π0.5) from simulation to the real world. The robot drives to a workspace and carries out manipulation tasks from a text prompt while a person shares the space with it and reaches in. The catch is that safety can't just mean stopping. If the robot freezes every time a hand appears, it never finishes anything, and correcting its actions on the fly tends to break the task. So the policy itself has to learn the right reaction: notice when a person gets close to its gripper, pull back, wait, and carry on, with a separate safety layer underneath as a backup.
 
-To teach that behaviour I built a VR teleoperation system on a Meta Quest 3 and recorded 210 demonstrations on the real robot, about 70 for each of the three tasks, showing the robot how to yield and resume. To scale beyond what can be collected by hand, I rebuilt our lab as a digital twin in Isaac Sim. There, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do, moving with the real robot's measured joint delays. That generated 900 more interaction demonstrations, 300 for each task, with zero robot-person contacts.
+To teach that behaviour I built a VR teleoperation system on a Meta Quest 3 and recorded 210 demonstrations on the real robot, about 70 for each of three tasks (picking up an object and holding it, putting an object into a box, and putting one cup into another), showing the robot how to yield and resume. To scale beyond what can be collected by hand, I rebuilt our lab as a digital twin in Isaac Sim. There, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do, moving with the real robot's measured joint delays. That generated 900 more interaction demonstrations, 300 for each task, with zero robot-person contacts.
 
-This work is part of HriLab: A Unified System for Safe and Intention-Aware In-Door Human–Robot Interaction, and builds on pi0.5 and openpi from Physical Intelligence.
+This work is part of HriLab: A Unified System for Safe and Intention-Aware In-Door Human–Robot Interaction, and builds on π0.5 and openpi from Physical Intelligence.
 
 ## Real-Robot Data
 
 <div class="clearfix">
-<figure class="float-right float-figure">
+<figure class="float-right float-figure float-figure-lg">
   <video autoplay loop muted playsinline>
     <source src="{{ site.url }}/img/portfolio/stretch_hri_teleop_pip.mp4" type="video/mp4">
   </video>
@@ -73,14 +75,14 @@ Real demonstrations with people are slow to collect, so I built a digital twin o
 
 Matching the look of the lab is only the first step. The simulated robot also has to move like the real one, so the scripted expert drives the Stretch the way I do when I'm teleoperating it. It steers in smooth arcs, moves the arm slowly, and keeps the head camera pointed at the object, looking around for it if it slips out of view. The real joints also don't respond instantly. I measured how long each one lags behind its commands, about half a second for the base and a few tenths of a second for the arm, and gave the simulated joints the same delays. That way the policy only learns timing the real robot can actually keep up with.
 
-<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+<div class="wide-media" style="display: flex; gap: 20px; margin: 24px 0; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
     <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
       <source src="{{ site.url }}/img/portfolio/stretch_hri_sim_cup_into_cup.mp4" type="video/mp4">
     </video>
     <p style="margin-top: 8px; font-size: 0.9em; color: #666;">"Put the blue cup into the green cup."</p>
   </div>
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
     <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
       <source src="{{ site.url }}/img/portfolio/stretch_hri_sim_can_into_box.mp4" type="video/mp4">
     </video>
@@ -93,28 +95,74 @@ The most important part of the twin is the people in it. Simulated people stand 
 
 ## System Architecture
 
-<div style="text-align: center; margin: 20px 0;">
-  <img src="{{ site.url }}/img/portfolio/stretch_hri_architecture.png" class="img-responsive img-centered" alt="System overview: collect demonstrations, train one policy, deploy on the robot" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.10);">
-  <p style="margin-top: 10px; font-size: 0.9em; color: #666;"><strong>Figure 1.</strong> Overview of the system. Real VR demonstrations and digital-twin demonstrations with simulated people train a single vision-language-action policy, which runs on the Stretch alongside a depth-camera safety guard. The strip along the bottom shows the behaviour the robot learns when a person enters its workspace.</p>
+<div class="wide-media" style="text-align: center; margin: 24px 0;">
+  <img src="{{ site.url }}/img/portfolio/C_detailed.svg" class="img-responsive img-centered" width="1800" height="900" alt="System architecture: offline learning from real and simulated demonstrations, online closed-loop control on the Stretch with a CBF safety layer" style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.10);">
+  <p style="max-width: 900px; margin: 10px auto 0; font-size: 0.9em; color: #666;"><strong>Figure 1.</strong> System architecture. Offline, real VR teleoperation and digital-twin demonstrations with simulated people form one dataset, which is used to fine-tune π0.5 with LoRA. Online, a GPU policy server sends action chunks to the Stretch, and a CBF safety layer checks every command before it reaches the robot.</p>
 </div>
 
 **Collect.** Demonstrations come from two sources. On the real robot, I teleoperate the Stretch through a Meta Quest headset with the arm following my hand, and record the cameras, the joint readings and the exact commands I send. Many of these demonstrations include a person reaching into the workspace, where I show the robot how to pull back, wait and carry on. In the digital twin, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do while moving with the real robot's measured joint delays. Every simulated demonstration is checked automatically for contact before it is kept.
 
 **Train.** Both sources share one format, which pairs the head and wrist camera images, the robot's state and the task sentence with the commands that were sent. The policy is π0.5. A vision-language backbone reads the scene and the instruction, and an action expert turns that into the next stretch of motion. I fine-tune it with LoRA from the public π0.5 weights on a single GPU. Because the demonstrations show the robot backing off and continuing whenever a hand comes near, the policy learns yielding as part of the task itself, and nothing in it is hand-coded to stop.
 
-**Deploy.** On the robot, a GPU server predicts the next stretch of motion in a fraction of a second, and the robot keeps asking for a fresh plan as it moves. That is what lets it replan after a person moves things or steps away. A depth safety guard runs alongside it. YOLO finds the person in the camera images, and a control-barrier-function QP overrides the command when a hand gets too close to the gripper. The learned policy handles everyday interaction, and the guard is there for the moments it doesn't.
+**Deploy.** On the robot, a GPU server predicts the next stretch of motion in a fraction of a second, and the robot keeps asking for a fresh plan as it moves. That is what lets it replan after a person moves things or steps away. A CBF safety layer runs alongside it as a backup, described in the next section.
+
+## Safety Layer
+
+A learned policy can still make mistakes, so I added a separate safety layer that checks every command before it reaches the motors. It does not know anything about the task. It only watches how close a person is.
+
+A YOLO segmentation model finds the person in both of the robot's cameras, shown in red in the videos. Combining those pixels with depth gives the person's position in 3D, and from that the distance $$d$$ between them and the nearest part of the robot.
+
+I define a safety margin
+
+$$h = d - d_{\text{stop}}$$
+
+which is positive while the person is far enough away. A control barrier function then limits how fast that margin can shrink
+
+$$\dot{h} \geq -\alpha\, h$$
+
+When the person is far away this allows full speed. As they get closer the allowed speed drops, and it reaches zero at the stop distance. If a hand comes even closer the margin turns negative, and the only motion that satisfies the rule is to back away.
+
+At every control step the layer picks the command closest to what the policy wanted that still obeys this rule
+
+$$\min_{u}\ \lVert u - u_{\text{policy}} \rVert^2 \quad \text{subject to} \quad \dot{h} \geq -\alpha\, h$$
+
+where $$u$$ is the velocity of the base, lift and arm. So the robot slows, stops or retreats only as much as it needs to, and carries on with the task once the person has moved away.
+
+<div class="wide-media" style="display: flex; gap: 20px; margin: 24px 0; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_yolo_apple_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Apple into the box.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_yolo_can_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Can into the box.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_yolo_cup_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking.</p>
+  </div>
+</div>
+
+The videos show the robot's own cameras during real runs, with the outside view in the corner. The safety layer was switched off in these runs, so all of the yielding comes from the learned policy. The indicator marks the moments the layer would have slowed the arm or stopped it and backed away.
 
 ## Results
 
-I evaluated the policy on the real Stretch with a person sharing the workspace and reaching in during the task. Each trial starts with the robot away from the table, and counts as a success when the robot completes the task without contact.
+I evaluated the policy on the real Stretch in two settings: with the workspace clear, and with a person sharing it and reaching in during the task. Each trial starts with the robot away from the table, and counts as a success when the robot completes the task without contact.
 
 <div style="overflow-x: auto; margin: 24px 0;">
-<table style="border-collapse: collapse; margin: 0 auto; font-size: 1em; min-width: 440px;">
+<table style="border-collapse: collapse; margin: 0 auto; font-size: 1em; min-width: 560px;">
   <thead>
     <tr style="background: #2c3e50; color: #fff;">
       <th style="text-align: left; padding: 12px 28px;">Task</th>
       <th style="text-align: left; padding: 12px 28px;">Object</th>
-      <th style="text-align: center; padding: 12px 28px;">Successes</th>
+      <th style="text-align: center; padding: 12px 28px;">No person</th>
+      <th style="text-align: center; padding: 12px 28px;">Person reaching in</th>
     </tr>
   </thead>
   <tbody>
@@ -122,30 +170,51 @@ I evaluated the policy on the real Stretch with a person sharing the workspace a
       <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
       <td style="text-align: left; padding: 12px 28px;">Apple</td>
       <td style="text-align: center; padding: 12px 28px;">7 / 10</td>
+      <td style="text-align: center; padding: 12px 28px;">7 / 10</td>
     </tr>
     <tr style="border-bottom: 1px solid #e3e8ec;">
       <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
       <td style="text-align: left; padding: 12px 28px;">Can</td>
+      <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
       <td style="text-align: center; padding: 12px 28px;">8 / 10</td>
     </tr>
     <tr style="border-bottom: 1px solid #e3e8ec;">
       <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Put into box</td>
       <td style="text-align: left; padding: 12px 28px;">Rubik's cube</td>
+      <td style="text-align: center; padding: 12px 28px;">10 / 10</td>
       <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
     </tr>
     <tr>
       <td style="text-align: left; padding: 12px 28px; font-weight: 700;">Cup stacking</td>
       <td style="text-align: left; padding: 12px 28px;">Coloured cups</td>
       <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
+      <td style="text-align: center; padding: 12px 28px;">9 / 10</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-Across these trials the robot behaved the way it was taught. When a hand came near the gripper it pulled back, waited for the person to move away, and then replanned and finished the task. When nobody was in the way, it went straight to the object.
+With nobody in the workspace, the policy goes straight to the object and finishes the task.
 
-<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+<div class="wide-media" style="display: flex; gap: 20px; margin: 24px 0; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack1_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Orange cup into the blue cup.</p>
+  </div>
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
+    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
+      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack2_pip.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Green cup onto the stack.</p>
+  </div>
+</div>
+
+With a person reaching in, the robot behaved the way it was taught. When a hand came near the gripper it pulled back, waited for the person to move away, and then replanned and finished the task.
+
+<div class="wide-media" style="display: flex; gap: 20px; margin: 24px 0; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
     <div style="position: relative;">
       <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
         <source src="{{ site.url }}/img/portfolio/stretch_hri_safety_clutter_pip.mp4" type="video/mp4">
@@ -154,7 +223,7 @@ Across these trials the robot behaved the way it was taught. When a hand came ne
     </div>
     <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Putting the cube in the box on a cluttered table while I reach in.</p>
   </div>
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
     <div style="position: relative;">
       <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
         <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_reg_pip.mp4" type="video/mp4">
@@ -163,32 +232,10 @@ Across these trials the robot behaved the way it was taught. When a hand came ne
     </div>
     <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Cup stacking while I reach in and move objects around the table.</p>
   </div>
-</div>
-<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Inset in each: the robot's head and wrist cameras, synced to the same moment.</p>
-
-<details style="margin: 10px 0 20px;">
-<summary style="cursor: pointer; color: #555; font-size: 0.92em;">Show more cup-stacking runs (3)</summary>
-
-<div style="display: flex; gap: 16px; margin: 20px auto; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
-    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack1_pip.mp4" type="video/mp4">
-    </video>
-    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Orange cup into the blue cup.</p>
-  </div>
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
-    <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
-      <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_stack2_pip.mp4" type="video/mp4">
-    </video>
-    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Green cup onto the stack.</p>
-  </div>
-  <div style="flex: 0 1 calc(50% - 8px); min-width: 280px; text-align: center;">
+  <div style="flex: 0 1 calc(50% - 10px); min-width: 280px; text-align: center;">
     <video class="img-responsive" autoplay loop muted playsinline style="border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">
       <source src="{{ site.url }}/img/portfolio/stretch_hri_cup_lucky_pip.mp4" type="video/mp4">
     </video>
-    <!-- TODO: caption detail (which cup goes where) -->
-    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another run with me reaching in.</p>
+    <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another cup-stacking run with me reaching in.</p>
   </div>
 </div>
-<p style="text-align: center; margin-top: -8px; font-size: 0.9em; color: #666;">Inset in each: the robot's head and wrist cameras, synced to the same moment.</p>
-</details>

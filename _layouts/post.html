@@ -100,6 +100,14 @@
               </a>
             </p>
           {% endif %}
+          {% for link in page.github_extra %}
+            <p style="margin-top: 10px; text-align: center;">
+              <a href="{{ link.url }}" target="_blank" rel="noopener" style="font-size: 1.1em; text-decoration: none;">
+                <i class="fab fa-github" style="font-size: 1.6em; vertical-align: middle;"></i>
+                <span style="margin-left: 8px;">{{ link.label }}</span>
+              </a>
+            </p>
+          {% endfor %}
 
           <div style="margin-top: 40px; text-align: center;">
             <a href="{{ site.url }}/#portfolio" class="btn btn-primary">
