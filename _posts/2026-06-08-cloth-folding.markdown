@@ -16,6 +16,7 @@ tags:
   - Diffusion Policy
   - Isaac Sim
   - LeRobot SO-101
+  - Bimanual Manipulation
 ---
 ## Overview
 
