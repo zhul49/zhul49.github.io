@@ -25,9 +25,9 @@ github_extra:
 
 ## Overview
 
-This project is the real-robot side of a larger system for training home robots that work safely around people. On a Hello Robot Stretch 3, I built the pipeline that takes a vision-language-action policy (π0.5) from simulation to the real world. The robot drives to a workspace and carries out manipulation tasks from a text prompt while a person shares the space with it and reaches in. The catch is that safety can't just mean stopping. If the robot freezes every time a hand appears, it never finishes anything, and correcting its actions on the fly tends to break the task. So the policy itself has to learn the right reaction: notice when a person gets close to its gripper, pull back, wait, and carry on, with a separate safety layer underneath as a backup.
+The goal of this project is a home robot that keeps working while a person is standing right next to it. This is the real-robot half of that effort. I transferred the π0.5 vision-language-action policy from simulation onto a Hello Robot Stretch 3, where it performs manipulation tasks from a text prompt while a person shares the space and reaches in. Most safety systems just stop the robot when a hand gets close. That works, but in a shared space people reach in all the time, and the robot ends up stuck halfway through the task. I wanted the policy to handle it the way I would when teleoperating. If someone reaches near the gripper, the robot pulls its arm back, waits until they are out of the way, and then goes back to what it was doing. A separate safety layer runs underneath as a backup in case the policy responds incorrectly.
 
-To teach that behaviour I built a VR teleoperation system on a Meta Quest 3 and recorded 210 demonstrations on the real robot, about 70 for each of three tasks (picking up an object and holding it, putting an object into a box, and putting one cup into another), showing the robot how to yield and resume. To scale beyond what can be collected by hand, I rebuilt our lab as a digital twin in Isaac Sim. There, simulated people interrupt the robot at every stage of a task, and a scripted expert reacts the way I do, moving with the real robot's measured joint delays. That generated 900 more interaction demonstrations, 300 for each task, with zero robot-person contacts.
+To teach this behaviour, I built a VR teleoperation system on a Meta Quest 3 and recorded 210 demonstrations on the real robot across three tasks. These were picking up and holding an object, placing an object in a box, and placing one cup inside another. Collecting more by hand was not practical, so I also rebuilt our lab in Isaac Sim. In simulation, people interrupt the robot partway through a task and a scripted expert yields in the same way I do.
 
 This work is part of HriLab: A Unified System for Safe and Intention-Aware In-Door Human–Robot Interaction, and builds on π0.5 and openpi from Physical Intelligence.
 
@@ -239,3 +239,7 @@ With a person reaching in, the robot behaved the way it was taught. When a hand 
     <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Another cup-stacking run with me reaching in.</p>
   </div>
 </div>
+
+## Acknowledgements
+
+Claude Opus 5.5 from Anthropic was used as a coding assistant during the development of the VR teleoperation system.
